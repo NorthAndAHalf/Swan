@@ -48,11 +48,17 @@ public:
 
 	void Update();
 
+	bool IsDebugMode() { return m_IsDebugMode; }
 	bool GetKey(int keycode);
 	bool GetMouseButton(int button);
 	std::pair<double, double> GetMouse();
 	double GetMouseX();
 	double GetMouseY();
+	
+	double GetMoveSpeed() { return m_moveSpeed; }
+	void SetMoveSpeed(double speed) { m_moveSpeed = speed; }
+	double GetMouseSensitivity() { return m_mouseSensitivity; }
+	void SetMouseSensitivity(double sens) { m_mouseSensitivity = sens; }
 
 	template<typename T>
 	void RegisterListener(InputListener* listener)
@@ -93,6 +99,9 @@ private:
 	void OnMouseWheel(const MouseWheelEvent& e);
 
 	IInputSource* m_InputSource;
+
+	double m_moveSpeed;
+	double m_mouseSensitivity;
 
 	double m_MouseX;
 	double m_MouseY;

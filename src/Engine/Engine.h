@@ -24,7 +24,7 @@ public:
 	void MainLoop();
 
 	void SetPrimaryWindow(Window* w) { primaryWindow.reset(w); }
-	Window& GetPrimaryWindow();
+	static Window& GetPrimaryWindow();
 
 	static EventSystem& Events();
 	static InputManager& Input();

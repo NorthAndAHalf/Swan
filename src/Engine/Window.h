@@ -33,8 +33,7 @@ public:
 		return (isFullscreen) ? fullscreenWidth : width; 
 	}
 
-	void EnableCursor();
-	void DisableCursor();
+	void SetCursorEnabled(bool enabled);
 
 	void GetFrameBufferSize(int* width, int* height);
 	void GetContentScale(float* x, float* y);

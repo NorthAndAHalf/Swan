@@ -53,7 +53,7 @@ void ImGuiService::OnUpdate(const UpdateEvent& e)
 {
     int frameBufferWidth;
     int frameBufferHeight;
-    Engine::GetEngine().GetPrimaryWindow().GetFrameBufferSize(&frameBufferWidth, &frameBufferHeight);
+    Engine::GetPrimaryWindow().GetFrameBufferSize(&frameBufferWidth, &frameBufferHeight);
 
     m_Io->DisplaySize = ImVec2((float) frameBufferWidth, (float) frameBufferHeight);
 
@@ -62,7 +62,20 @@ void ImGuiService::OnUpdate(const UpdateEvent& e)
 	m_Io->DeltaTime = (dt > 0.0f) ? dt : (1.0f / 60.0f); // Provide a default delta time (1 frame at 60fps) if dt is 0 (as it would be on first frame)
 	ImGui_ImplOpenGL3_NewFrame();
 	ImGui::NewFrame();
-	ImGui::ShowDemoWindow();
+    
+    if (Engine::Input().IsDebugMode()) {
+        ImGui::Begin("Settings");
+
+        float newMouseSens = Engine::Input().GetMouseSensitivity();
+        float newMoveSpeed = Engine::Input().GetMoveSpeed();
+
+        ImGui::SliderFloat("Mouse sensitivity", &newMouseSens, 0.1f, 2.0f);
+        ImGui::SliderFloat("Movement speed", &newMoveSpeed, 0.1f, 2.0f);
+        ImGui::End();
+
+        Engine::Input().SetMouseSensitivity(newMouseSens);
+        Engine::Input().SetMoveSpeed(newMoveSpeed);
+    }
 
     ImGui::Render();
     ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
@@ -72,7 +85,7 @@ void ImGuiService::OnUpdate(const UpdateEvent& e)
     {
         ImGui::UpdatePlatformWindows();
         ImGui::RenderPlatformWindowsDefault();
-        Engine::GetEngine().GetPrimaryWindow().SetOpenGLContext();
+        Engine::GetPrimaryWindow().SetOpenGLContext();
     }
 }
 
@@ -105,7 +118,7 @@ void ImGuiService::OnCharInput(unsigned int codepoint) {
 
 void ImGuiService::OnMouseMove(double xpos, double ypos) {
     float xScale, yScale;
-    Engine::GetEngine().GetPrimaryWindow().GetContentScale(&xScale, &yScale);
+    Engine::GetPrimaryWindow().GetContentScale(&xScale, &yScale);
     m_Io->AddMousePosEvent(xpos, ypos);
 }
 

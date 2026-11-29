@@ -6,13 +6,6 @@
 #include <deque>
 #include "../Rendering/OpenGL/Mesh/Mesh.h"
 
-struct Responder : public EventListener
-{
-	Responder();
-
-	void OnKeyPress(const KeyPressEvent& e);
-};
-
 class GameService : public InputListener, public EventListener
 {
 public:
@@ -25,6 +18,4 @@ private:
 	void OnMousePress(int button, int mods) override;
 
 	Mesh testMesh;
-
-	std::deque<Responder> responders;
 };

@@ -88,7 +88,7 @@ void Window::Init()
     {
         glfwSetInputMode(glfwWindow, GLFW_RAW_MOUSE_MOTION, GLFW_TRUE);
     }
-    EnableCursor();
+    SetCursorEnabled(false);
     glfwGetCursorPos(glfwWindow, &m_LastX, &m_LastY);
 }
 
@@ -229,14 +229,12 @@ void Window::GetMouseDelta(double* p_xpos, double* p_ypos)
     m_LastY = ypos;
 }
 
-void Window::EnableCursor()
+void Window::SetCursorEnabled(bool enabled)
 {
-    glfwSetInputMode(glfwWindow, GLFW_CURSOR, GLFW_CURSOR_NORMAL);
-}
-
-void Window::DisableCursor()
-{
-    glfwSetInputMode(glfwWindow, GLFW_CURSOR, GLFW_CURSOR_DISABLED);
+    if (enabled)
+        glfwSetInputMode(glfwWindow, GLFW_CURSOR, GLFW_CURSOR_NORMAL);
+    else
+        glfwSetInputMode(glfwWindow, GLFW_CURSOR, GLFW_CURSOR_DISABLED);
 }
 
 void Window::GetFrameBufferSize(int* width, int* height)
