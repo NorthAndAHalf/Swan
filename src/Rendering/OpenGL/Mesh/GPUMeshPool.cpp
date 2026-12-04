@@ -57,6 +57,11 @@ GPUMeshLocation GPUMeshPool::StoreMeshData(const MeshData& meshData)
 	return handler;
 }
 
+void GPUMeshPool::BindVAO()
+{
+	glBindVertexArray(m_vao);
+}
+
 void GPUMeshPool::Clear()
 {
 	m_vertexHead = 0;

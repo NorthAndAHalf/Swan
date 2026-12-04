@@ -36,6 +36,7 @@ public:
 	}
 
 	GPUMeshLocation StoreMeshData(const MeshData& meshData);
+	void BindVAO();
 	void Clear();
 
 private:

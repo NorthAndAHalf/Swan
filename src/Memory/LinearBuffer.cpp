@@ -26,6 +26,11 @@ void* LinearBuffer::allocate(size_t bytes, size_t alignment)
 	return nullptr; // Out of memory
 }
 
+void* LinearBuffer::get_start()
+{
+	return m_Data;
+}
+
 void LinearBuffer::reset()
 {
 #ifdef SW_DEBUG

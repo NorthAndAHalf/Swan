@@ -69,8 +69,8 @@ void ImGuiService::OnUpdate(const UpdateEvent& e)
         float newMouseSens = Engine::Input().GetMouseSensitivity();
         float newMoveSpeed = Engine::Input().GetMoveSpeed();
 
-        ImGui::SliderFloat("Mouse sensitivity", &newMouseSens, 0.1f, 2.0f);
-        ImGui::SliderFloat("Movement speed", &newMoveSpeed, 0.1f, 2.0f);
+        ImGui::SliderFloat("Mouse sensitivity", &newMouseSens, 1.0f, 100.0f);
+        ImGui::SliderFloat("Movement speed", &newMoveSpeed, 1.0f, 100.0f);
         ImGui::End();
 
         Engine::Input().SetMouseSensitivity(newMouseSens);

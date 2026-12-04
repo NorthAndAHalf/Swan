@@ -9,6 +9,7 @@
 #include "Framebuffer.h"
 #include "Mesh/GPUMeshPool.h"
 #include "Mesh/Mesh.h"
+#include "Camera.h"
 
 class Renderer
 {
@@ -28,6 +29,9 @@ public:
 	void* StoreSubmesh(const Submesh submesh);
 	uint32_t AddTextureToPool(uint32_t width, uint32_t height, uint32_t channels, const uint8_t* data, bool srgb);
 
+	void SubmitMesh(Mesh* mesh);
+	Camera& GetCamera() { return *m_camera; }
+
 	uint32_t GetDefaultAlbedo()   const { return m_defaultAlbedo; }
 	uint32_t GetDefaultNormal()   const { return m_defaultNormal; }
 	uint32_t GetDefaultOrm()      const { return m_defaultOrm; }
@@ -40,12 +44,16 @@ private:
 	Framebuffer* m_readFramebuffer;
 	Framebuffer* m_writeFramebuffer;
 
+	Camera* m_camera;
+
 	void SwapFramebuffers();
 
 	std::vector<std::unique_ptr<ShaderProgram>> m_shaders; // Might need to change to shared pointers to use in render passes? Not sure yet
 	std::vector<Texture> m_texturePool;
 	GPUMeshPool* m_GPUMeshPool;
 	LinearBuffer* m_submeshBuffer;
+	LinearBuffer* m_meshCommandBuffer;
+	uint32_t m_meshCommandCount = 0;
 
 	uint32_t m_viewportWidth;
 	uint32_t m_viewportHeight;

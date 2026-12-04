@@ -29,7 +29,8 @@ void ScreenQuad::BindVAO()
 
 void ScreenQuad::DrawToScreen(ShaderProgram& shader, uint32_t textureId)
 {
-	glClear(GL_COLOR_BUFFER_BIT);
+	glBindFramebuffer(GL_FRAMEBUFFER, 0);
+	glDisable(GL_DEPTH_TEST);
 	glBindTexture(GL_TEXTURE_2D, textureId);
 	shader.Use();
 	glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, 0);
@@ -38,7 +39,6 @@ void ScreenQuad::DrawToScreen(ShaderProgram& shader, uint32_t textureId)
 void ScreenQuad::DrawToFramebuffer(ShaderProgram& shader, Framebuffer& fb)
 {
 	fb.Bind();
-	fb.Clear();
 	shader.Use();
 	glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, 0);
 	fb.Unbind();

@@ -9,6 +9,7 @@ public:
 	~LinearBuffer();
 
 	void* allocate(size_t bytes, size_t alignment);
+	void* get_start();
 	void reset();
 
 private:

@@ -10,7 +10,7 @@ Mesh::Mesh(Submesh* _submeshStart, uint32_t _submeshCount)
 {
 }
 
-const glm::mat4 Mesh::GetModelMatrix()
+const glm::mat4 Mesh::GetModelMatrix() const
 {
 	if (m_CacheDirty) {
 		m_CachedMatrix = glm::translate(glm::mat4(1.0f), m_Position)

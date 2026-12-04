@@ -73,12 +73,14 @@ void Framebuffer::Unbind()
 
 void Framebuffer::Clear()
 {
+	glBindFramebuffer(GL_FRAMEBUFFER, m_fbo);
 	GLbitfield mask = GL_COLOR_BUFFER_BIT;
 
 	if (m_useDepthBuffer)   mask |= GL_DEPTH_BUFFER_BIT;
 	if (m_useStencilBuffer) mask |= GL_STENCIL_BUFFER_BIT;
 
 	glClear(mask);
+	glBindFramebuffer(GL_FRAMEBUFFER, 0);
 }
 
 uint32_t Framebuffer::GetWidth()

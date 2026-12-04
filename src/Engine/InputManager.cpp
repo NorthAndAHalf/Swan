@@ -5,7 +5,7 @@
 #define DEBUG_TOGGLE_KEY SW_KEY_ESCAPE
 
 InputManager::InputManager(Window* w)
-    : m_moveSpeed(1.0), m_mouseSensitivity(1.0)
+    : m_moveSpeed(3.0), m_mouseSensitivity(3.0)
 {
     // Only happens once on startup, or on a rare input system change, so a heap allocation is ok here
     // In future, I'll have a core systems heap that this will be allocated on to improve cache coherency with other central systems
@@ -114,16 +114,19 @@ bool InputManager::GetMouseButton(int button)
 
 std::pair<double, double> InputManager::GetMouse()
 {
+    if (m_IsDebugMode) return std::pair<double, double>(0.0, 0.0);
     return std::pair<double, double>(m_MouseX, m_MouseY);
 }
 
 double InputManager::GetMouseX()
 {
+    if (m_IsDebugMode) return 0.0;
     return m_MouseX;
 }
 
 double InputManager::GetMouseY()
 {
+    if (m_IsDebugMode) return 0.0;
     return m_MouseY;
 }
 

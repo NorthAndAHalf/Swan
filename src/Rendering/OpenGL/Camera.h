@@ -7,39 +7,31 @@
 class Camera
 {
 public:
-	Camera(float fov, float aspect, float near, float far);
+	Camera(float fov, float aspect, float nearPlane, float farPlane);
 
-	const glm::mat4& GetVPMatrix();
+	glm::mat4 GetVPMatrix() const;
 
-	glm::vec3 GetUp();
-	glm::vec3 GetForward();
-	glm::vec3 GetRight();
+	glm::vec3 GetUp() const;
+	glm::vec3 GetForward() const;
+	glm::vec3 GetRight() const;
 
 	void SetPosition(const glm::vec3& pos);
 	const glm::vec3& GetPosition() { return m_Position; }
+	void SetAspect(float aspect);
 
 	void Translate(const glm::vec3& offset);
-	void Rotate(float angle, const glm::vec3& axis);
+	void Rotate(float yaw, float pitch);
 	void SetRotation(float angle, const glm::vec3& axis);
 	void SetEulerAngles(float pitch, float yaw, float roll);
 	const glm::quat& GetRotation() { return m_Rotation; }
 
 private:
-	void CalculateViewMatrix();
-	void CalculateProjectionMatrix();
-
 	float m_Fov;
 	float m_Aspect;
 	float m_NearPlane;
 	float m_FarPlane;
 
+	glm::mat4 m_Projection;
 	glm::vec3 m_Position;
 	glm::quat m_Rotation;
-
-	glm::mat4 m_ViewMatrix;
-	glm::mat4 m_ProjectionMatrix;
-	
-	bool m_CacheDirty;
-
-	glm::mat4 m_CachedVP;
 };

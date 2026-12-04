@@ -12,6 +12,8 @@ public:
 	bool Link();
 	void Use();
 
+	uint32_t GetID() { return m_shaderProgram; }
+
 private:
 	std::string m_name;
 	uint32_t m_vertexShader;

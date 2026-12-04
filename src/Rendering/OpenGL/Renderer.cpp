@@ -2,11 +2,13 @@
 #include "Rendering/OpenGL/Mesh/Mesh.h"
 #include "spdlog/spdlog.h"
 #include "Passes/TestPasses.h"
+#include "Passes/ForwardPasses.h"
 
 Renderer::Renderer(uint32_t viewportWidth, uint32_t viewportHeight)
 	: m_viewportWidth(viewportWidth), m_viewportHeight(viewportHeight),
 	m_framebuffer1(Framebuffer("FB1", viewportWidth, viewportHeight, true, false)),
-	m_framebuffer2(Framebuffer("FB1", viewportWidth, viewportHeight, true, false))
+	m_framebuffer2(Framebuffer("FB2", viewportWidth, viewportHeight, true, false)),
+	m_camera(new Camera(glm::radians(85.0f), 1.77f, 0.001f, 1000.0f))
 {
 	m_writeFramebuffer = &m_framebuffer1;
 	m_readFramebuffer = &m_framebuffer2;
@@ -26,8 +28,14 @@ Renderer::Renderer(uint32_t viewportWidth, uint32_t viewportHeight)
 		"assets/shaders/glsl/vert_Quad.glsl",
 		"assets/shaders/glsl/frag_QuadTexture.glsl"));
 
+	m_shaders.emplace_back(std::make_unique<ShaderProgram>(
+		"Solid MVP",
+		"assets/shaders/glsl/vert_MVP.glsl",
+		"assets/shaders/glsl/frag_Solid.glsl"));
+
 	m_GPUMeshPool = new GPUMeshPool();
 	m_submeshBuffer = new LinearBuffer(50000 * sizeof(Submesh));
+	m_meshCommandBuffer = new LinearBuffer(10000 * sizeof(Mesh*));
 
 	// One texel default textures
 	const uint8_t white[4] = { 255, 255, 255, 255 };
@@ -58,13 +66,16 @@ void Renderer::Init()
 
 void Renderer::Update()
 {
+	m_writeFramebuffer->Clear();
+	m_readFramebuffer->Clear();
+	m_GPUMeshPool->BindVAO();
+	ForwardPass(*m_writeFramebuffer, (const Mesh**)m_meshCommandBuffer->get_start(), m_meshCommandCount, *m_shaders[3], m_camera);
+	SwapFramebuffers();
 	m_quad.BindVAO();
-	TestPass(m_quad, *m_writeFramebuffer, *m_shaders[0]);
-	SwapFramebuffers();
-	TestInversePass(m_quad, *m_readFramebuffer, *m_writeFramebuffer, *m_shaders[1]);
-	SwapFramebuffers();
 	m_quad.DrawToScreen(*m_shaders[2], (*m_readFramebuffer).GetColorTexture());
 	glBindVertexArray(0);
+	m_meshCommandBuffer->reset();
+	m_meshCommandCount = 0;
 }
 
 bool Renderer::CompileShaders()
@@ -86,6 +97,13 @@ void Renderer::SwapFramebuffers()
 
 	m_writeFramebuffer = new_write;
 	m_readFramebuffer = new_read;
+}
+
+void Renderer::SubmitMesh(Mesh* mesh)
+{
+	Mesh** meshPtr = (Mesh**)m_meshCommandBuffer->allocate(sizeof(Mesh*), alignof(Mesh*));
+	*meshPtr = mesh;
+	m_meshCommandCount++;
 }
 
 uint32_t Renderer::GetViewportWidth()

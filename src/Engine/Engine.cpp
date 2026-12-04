@@ -60,14 +60,15 @@ void Engine::Shutdown()
 
 void Engine::MainLoop()
 {
-
+    
     while (!primaryWindow->WindowShouldClose())
     {
         eventsystem->DispatchQueuedEvents();
         primaryWindow->Update();
-        m_Renderer->Update();
         inputManager->Update();
         eventsystem->FireEvent<UpdateEvent>();
+        m_Renderer->Update();
+        timeManager->UpdateTime();
     }
 
     delete gameService;
