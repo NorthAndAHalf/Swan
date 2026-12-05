@@ -35,4 +35,33 @@ Texture::~Texture()
     glDeleteTextures(1, &m_id);
 }
 
+Cubemap::Cubemap(uint32_t width, uint32_t height, uint32_t channels, unsigned char** data, bool srgb)
+    :m_width(width), m_height(height)
+{
+    glGenTextures(1, &m_id);
+    glBindTexture(GL_TEXTURE_CUBE_MAP, m_id);
 
+    GLenum format = GL_RGB;
+    GLenum internalFormat = srgb ? GL_SRGB8 : GL_RGB8;
+
+    for (uint32_t i = 0; i < 6; i++)
+    {
+        glTexImage2D(
+            GL_TEXTURE_CUBE_MAP_POSITIVE_X + i,
+            0, internalFormat, width, height, 0, format, GL_UNSIGNED_BYTE, data[i]
+        );
+    }
+
+    glTexParameteri(GL_TEXTURE_CUBE_MAP, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+    glTexParameteri(GL_TEXTURE_CUBE_MAP, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+    glTexParameteri(GL_TEXTURE_CUBE_MAP, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
+    glTexParameteri(GL_TEXTURE_CUBE_MAP, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
+    glTexParameteri(GL_TEXTURE_CUBE_MAP, GL_TEXTURE_WRAP_R, GL_CLAMP_TO_EDGE);
+
+    glBindTexture(GL_TEXTURE_CUBE_MAP, 0);
+}
+
+Cubemap::~Cubemap()
+{
+    glDeleteTextures(1, &m_id);
+}

@@ -28,6 +28,7 @@ public:
 	GPUMeshPool* GetMeshPool() { return m_GPUMeshPool; }
 	void* StoreSubmesh(const Submesh submesh);
 	uint32_t AddTextureToPool(uint32_t width, uint32_t height, uint32_t channels, const uint8_t* data, bool srgb);
+	void SetSkybox(uint32_t width, uint32_t height, unsigned char** data, bool srgb);
 
 	void SubmitMesh(Mesh* mesh);
 	Camera& GetCamera() { return *m_camera; }
@@ -50,6 +51,7 @@ private:
 
 	std::vector<std::unique_ptr<ShaderProgram>> m_shaders; // Might need to change to shared pointers to use in render passes? Not sure yet
 	std::vector<Texture> m_texturePool;
+	Cubemap* m_skybox = nullptr;
 	GPUMeshPool* m_GPUMeshPool;
 	LinearBuffer* m_submeshBuffer;
 	LinearBuffer* m_meshCommandBuffer;

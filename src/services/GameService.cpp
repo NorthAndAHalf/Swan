@@ -11,6 +11,8 @@ GameService::GameService()
 	Engine::Input().RegisterListener<KeyPressEvent>((InputListener*) this);
 	Engine::Input().RegisterListener<MousePressEvent>((InputListener*) this);
 
+	FileUtil::LoadSkybox("assets/textures/cubemaps/twilight_skybox");
+
 	testMesh = FileUtil::LoadMesh("assets/meshes/DamagedHelmet.glb");
 	testMesh.SetPosition(testMesh.GetPosition() + glm::vec3(0.0f, 0.0f, -25.0f));
 	testMesh.SetScale(glm::vec3(5.0f));

@@ -338,4 +338,31 @@ namespace FileUtil
 
         return Mesh(start, (uint32_t)submeshes.size());
     }
+
+    bool LoadSkybox(const char* directoryPath) {
+        constexpr const char* filenames[6] = {
+            "/right.png", "/left.png", "/top.png", "/bottom.png", "/back.png", "/front.png"
+        };
+
+        unsigned char* data[6];
+        int width, height, channels; // Assuming faces are all the same size
+
+        for (int i = 0; i < 6; i++) {
+            std::string filePath = directoryPath + std::string(filenames[i]);
+            data[i] = stbi_load(filePath.c_str(), &width, &height, &channels, 0);
+
+            if (data[i] == nullptr) {
+                spdlog::error("Failed to load image: %s\n", stbi_failure_reason());
+                return false;
+            }
+        }
+
+        Engine::Renderer().SetSkybox(width, height, data, false); // Skybox will not be srgb
+        
+        for (int i = 0; i < 6; i++) {
+            stbi_image_free(data[i]);
+        }
+        return true;
+    }
+
 }

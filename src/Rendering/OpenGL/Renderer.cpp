@@ -138,3 +138,9 @@ uint32_t Renderer::AddTextureToPool(uint32_t width, uint32_t height, uint32_t ch
 	m_texturePool.push_back(Texture(width, height, channels, data, srgb));
 	return m_texturePool.size() - 1;
 }
+
+void Renderer::SetSkybox(uint32_t width, uint32_t height, unsigned char** data, bool srgb)
+{
+	if (m_skybox != nullptr) delete m_skybox;
+	m_skybox = new Cubemap(width, height, 3, data, srgb);
+}
